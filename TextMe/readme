@@ -1,0 +1,360 @@
+# TextMe - WhatsApp Web Clone
+
+A production-ready full-stack chat application that replicates WhatsApp Web's functionality with modern web technologies. Features real-time messaging, webhook processing, responsive design, and comprehensive chat management.
+
+![TextMe Preview](https://via.placeholder.com/800x400/22c55e/ffffff?text=TextMe%20-%20WhatsApp%20Web%20Clone)
+
+## 🚀 Live Demo
+
+🔗 **[View Live Application](https://2146fb186bba4109a211000dee6efece-3d37b0e451ba40ce914a305d2.fly.dev/)**
+
+## ✨ Features
+
+### 💬 **Core Messaging**
+- ✅ Real-time chat interface with message bubbles
+- ✅ Message status indicators (sent ✓, delivered ✓✓, read ✓✓)
+- ✅ Intelligent timestamp formatting (Today, Yesterday, dates)
+- ✅ Date separators for better message organization
+- ✅ Message input with send functionality
+- ✅ Emoji and attachment buttons (expandable)
+
+### 👥 **Contact Management**
+- ✅ Chat sidebar with conversation list
+- ✅ Contact search functionality
+- ✅ Unread message counters
+- ✅ Contact profiles with phone numbers
+- ✅ Avatar system with initials fallback
+
+### 📱 **Responsive Design**
+- ✅ Mobile-first responsive design
+- ✅ Desktop and tablet optimization
+- ✅ Touch-friendly interfaces
+- ✅ Collapsible sidebar on mobile
+- ✅ Smooth animations and transitions
+
+### 🔗 **WhatsApp Business API Integration**
+- ✅ Webhook payload processor for incoming messages
+- ✅ Status update handling (sent/delivered/read)
+- ✅ Contact creation from webhook data
+- ✅ Message storage and retrieval
+
+### 🗄️ **Database & Storage**
+- ✅ MongoDB integration with Mongoose
+- ✅ Automatic fallback to in-memory storage
+- ✅ Proper data modeling and indexing
+- ✅ Database seeding for development
+
+## 🛠️ Tech Stack
+
+### **Frontend**
+- **React 18** - Modern React with hooks
+- **TypeScript** - Type-safe development
+- **Vite** - Fast build tool and dev server
+- **TailwindCSS 3** - Utility-first CSS framework
+- **Radix UI** - Accessible component primitives
+- **Lucide React** - Beautiful icon library
+- **React Router 6** - Client-side routing
+
+### **Backend**
+- **Node.js** - JavaScript runtime
+- **Express** - Web application framework
+- **MongoDB** - NoSQL database
+- **Mongoose** - MongoDB object modeling
+
+### **Development Tools**
+- **Vitest** - Unit testing framework
+- **Prettier** - Code formatting
+- **ESLint** - Code linting
+- **Hot Module Replacement** - Fast development
+
+## 📦 Installation
+
+### Prerequisites
+- Node.js 18+ 
+- MongoDB (optional - has fallback storage)
+- npm or yarn package manager
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/your-username/textme-whatsapp-clone.git
+cd textme-whatsapp-clone
+```
+
+### 2. Install Dependencies
+```bash
+npm install
+```
+
+### 3. Environment Setup
+```bash
+# Optional: Set MongoDB connection string
+export MONGODB_URI="mongodb://localhost:27017/textme"
+
+# Optional: Set webhook verification token
+export WEBHOOK_VERIFY_TOKEN="your_webhook_token"
+```
+
+### 4. Start Development Server
+```bash
+npm run dev
+```
+
+The application will be available at `http://localhost:8080`
+
+## 🚀 Usage
+
+### **Chat Interface**
+1. **Select a conversation** from the sidebar to view messages
+2. **Send messages** using the input field at the bottom
+3. **View message status** with checkmark indicators
+4. **Access contact info** by clicking the three dots (⋮) in chat header
+
+### **Contact Profiles**
+- **Phone numbers** are automatically formatted
+- **Call and video buttons** have placeholder functionality
+- **Contact details** include name, number, and avatar
+
+### **Responsive Features**
+- **Mobile**: Hamburger menu to toggle sidebar
+- **Desktop**: Side-by-side layout with persistent sidebar
+- **Touch interactions** optimized for mobile devices
+
+## 🔧 API Endpoints
+
+### **Messages**
+```http
+GET    /api/messages              # Get all messages
+GET    /api/messages?wa_id=123    # Get messages for specific contact
+POST   /api/messages              # Send new message
+PUT    /api/messages/:id/status   # Update message status
+```
+
+### **Chats**
+```http
+GET    /api/chats                 # Get all conversations
+GET    /api/chats?search=term     # Search conversations
+POST   /api/chats                 # Create new chat
+PUT    /api/chats/:wa_id          # Update chat info
+```
+
+### **Webhooks**
+```http
+GET    /api/webhook               # Webhook verification
+POST   /api/webhook               # Process WhatsApp webhooks
+POST   /api/webhook/process-file  # Batch process webhook files
+```
+
+## 📁 Project Structure
+
+```
+textme-whatsapp-clone/
+├── client/                    # Frontend React application
+│   ├── components/           
+│   │   ├── ui/              # Reusable UI components
+│   │   ├── ChatSidebar.tsx  # Chat list component
+│   │   ├── ChatArea.tsx     # Main chat interface
+│   │   ├── MessageBubble.tsx # Individual message display
+│   │   ├── ContactProfile.tsx # Contact details modal
+│   │   └── DateSeparator.tsx # Date dividers
+│   ├── pages/
+│   │   ├── Index.tsx        # Main application page
+│   │   └── Test.tsx         # API testing page
+│   ├── hooks/               # Custom React hooks
+│   ├── lib/                 # Utility functions
+│   └── global.css           # Global styles
+├── server/                   # Backend Express application
+│   ├── models/              # MongoDB schemas
+│   ├── routes/              # API route handlers
+│   │   ├── messages.ts      # Message operations
+│   │   ├── chats.ts         # Chat operations
+│   │   └── webhook.ts       # Webhook processing
+│   ├── fallback-data.ts     # In-memory storage
+│   └── seed.ts              # Database seeding
+├── shared/                   # Shared TypeScript types
+└── public/                   # Static assets
+```
+
+## 🗃️ Database Schema
+
+### **Messages Collection**
+```typescript
+{
+  id: string;              // Unique message ID
+  wa_id: string;           // WhatsApp contact ID
+  text: string;            // Message content
+  timestamp: Date;         // Message timestamp
+  status: 'sent' | 'delivered' | 'read';
+  from: string;            // Sender ID
+  to: string;              // Recipient ID
+  type: 'incoming' | 'outgoing';
+  meta_msg_id?: string;    // WhatsApp message ID
+}
+```
+
+### **Chats Collection**
+```typescript
+{
+  wa_id: string;           // WhatsApp contact ID (unique)
+  name: string;            // Contact name
+  lastMessage: string;     // Preview of last message
+  timestamp: Date;         // Last activity timestamp
+  unreadCount: number;     // Number of unread messages
+  avatar?: string;         // Contact avatar URL
+}
+```
+
+## 🔄 WhatsApp Business API Integration
+
+### **Webhook Processing**
+The application processes WhatsApp Business API webhooks to:
+- **Receive incoming messages** and store them in the database
+- **Update message statuses** (sent → delivered → read)
+- **Create new contacts** automatically from incoming messages
+- **Handle batch webhook processing** from uploaded files
+
+### **Webhook Payload Example**
+```json
+{
+  "payload_type": "whatsapp_webhook",
+  "_id": "conv1-msg2-api",
+  "metaData": {
+    "entry": [
+      {
+        "changes": [
+          {
+            "field": "messages",
+            "value": {
+              "messaging_product": "whatsapp",
+              "metadata": {
+                "display_phone_number": "918329446654",
+                "phone_number_id": "629305560276479"
+              },
+              "contacts": [
+                {
+                  "profile": {
+                    "name": "Ravi Kumar"
+                  },
+                  "wa_id": "919937320320"
+                }
+              ],
+              "messages": [
+                {
+                  "from": "918329446654",
+                  "id": "wamid.HBgMOTE5OTY3NTc4NzIwFQIAEhggNDc4NzZBQ0YxMjdCQ0VFOTk2NzA3MTI4RkZCNjYyMjc=",
+                  "timestamp": "1754400020",
+                  "text": {
+                    "body": "Hi Ravi! Sure, I’d be happy to help you with that. Could you tell me what you're looking for?"
+                  },
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        ],
+        "id": "30164062719905278"
+      }
+    ],
+    "gs_app_id": "conv1-app",
+    "object": "whatsapp_business_account"
+  },
+  "createdAt": "2025-08-06 12:00:20",
+  "startedAt": "2025-08-06 12:00:20",
+  "completedAt": "2025-08-06 12:00:21",
+  "executed": true
+}
+
+```
+
+## 🎨 Customization
+
+### **Theming**
+- **Colors**: Modify `client/global.css` for custom color schemes
+- **Components**: Update `client/components/ui/` for component styling
+- **Branding**: Change app name in `ChatSidebar.tsx`
+
+### **Features**
+- **Emoji Picker**: Extend emoji button functionality
+- **File Uploads**: Implement attachment processing
+- **Real-time Updates**: Add WebSocket integration
+- **Voice Messages**: Add audio message support
+
+## 🚀 Deployment
+
+### **Build for Production**
+```bash
+npm run build
+npm start
+```
+
+### **Environment Variables**
+```bash
+MONGODB_URI=mongodb://localhost:27017/textme
+WEBHOOK_VERIFY_TOKEN=your_webhook_token
+PORT=8080
+```
+
+### **Deployment Platforms**
+- **Vercel**: Frontend + Serverless functions
+- **Heroku**: Full-stack deployment
+- **Railway**: Container deployment
+- **DigitalOcean**: VPS deployment
+
+## 🧪 Testing
+
+### **Run Tests**
+```bash
+npm test              # Run all tests
+npm run test:watch    # Watch mode
+npm run test:coverage # Coverage report
+```
+
+### **API Testing**
+Visit `/test` route for interactive API testing interface.
+
+## 🤝 Contributing
+
+1. **Fork the repository**
+2. **Create a feature branch**: `git checkout -b feature/amazing-feature`
+3. **Commit changes**: `git commit -m 'Add amazing feature'`
+4. **Push to branch**: `git push origin feature/amazing-feature`
+5. **Open a Pull Request**
+
+### **Development Guidelines**
+- Follow TypeScript best practices
+- Use Prettier for code formatting
+- Write tests for new features
+- Update documentation as needed
+
+
+
+## 🎯 Roadmap
+
+### **Upcoming Features**
+- [ ] Real-time messaging with WebSockets
+- [ ] File and image sharing
+- [ ] Voice message recording
+- [ ] Emoji picker integration
+- [ ] Group chat support
+- [ ] Dark mode theme
+- [ ] Push notifications
+- [ ] End-to-end encryption simulation
+
+## 📞 Support
+
+- **Documentation**: This README and inline code comments
+- **Issues**: [GitHub Issues](https://github.com/your-username/textme-whatsapp-clone/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/your-username/textme-whatsapp-clone/discussions)
+
+## 🙏 Acknowledgments
+
+- **WhatsApp** for the original design inspiration
+- **React Team** for the amazing framework
+- **Tailwind CSS** for the utility-first CSS approach
+- **Radix UI** for accessible component primitives
+- **Lucide** for beautiful icons
+
+---
+
+**Built with ❤️ using React, TypeScript, and TailwindCSS**
+
+*Perfect for learning modern web development, WhatsApp Business API integration, and full-stack application architecture.*
